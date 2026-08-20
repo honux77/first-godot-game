@@ -1,7 +1,7 @@
-extends Polygon2D
+extends CharacterBody2D
 
-func _ready():
-	queue_redraw()
+var gravity = 1000.0
 
-func _draw():
-	draw_rect(Rect2(-25, -25, 50, 50), Color.YELLOW)
+func _physics_process(delta):
+	velocity.y += gravity * delta
+	move_and_slide()
